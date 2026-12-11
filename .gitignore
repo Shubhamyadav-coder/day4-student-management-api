@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+myenv/
+venv/
+.env
+.vscode/
+.pytest_cache/
