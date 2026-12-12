@@ -42,6 +42,35 @@ students = {
 def get_students():
     return list(students.values())
 
+
+
+@app.get("/students/search", tags=["Students"])
+def search_students(course: str):
+    results = []
+
+    for student in students.values():
+        if student["course"].lower() == course.lower():
+            results.append(student)
+
+    return results
+
+
+@app.get("/students/filter", tags=["Students"])
+def filter_students(course: str, min_age: int):
+
+    results = []
+
+    for student in students.values():
+        if (
+            student["course"].lower() == course.lower()
+            and student["age"] >= min_age
+        ):
+            results.append(student)
+
+    return results
+
+
+
 #6. GET - Retrieve one students 
 @app.get("/students/{student_id}", tags= [ "Students"])
 def get_Student(student_id: int):
